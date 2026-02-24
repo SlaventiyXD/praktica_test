@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Вход</title></head>
+<body>
+  <h2>Вход в систему</h2>
+  {% if messages %}
+    {% for message in messages %}
+      <div style="color: red;">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <label>Логин: <input type="text" name="login" required></label><br><br>
+    <label>Пароль: <input type="password" name="password" required></label><br><br>
+    <button type="submit">Войти</button>
+  </form>
+
+  <p><a href="{% url 'guest_page' %}">Продолжить как гость</a></p>
+</body>
+</html>
