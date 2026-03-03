@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head><title>Клиент</title></head>
+<body>
+  <div style="text-align: right;">Привет, {{ user.fio }}!</div>
+  <h1>Интерфейс авторизованного клиента</h1>
+  <p>Просмотр товаров без фильтрации, сортировки и поиска.</p>
+  <a href="{% url 'logout' %}">Выйти</a>
+</body>
+</html>

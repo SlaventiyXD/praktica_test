@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Менеджер</title>
+        <link rel="stylesheet">
+        <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: Times New Roman, sans-serif;
+          background-color: #ffffff;
+          padding: 20px;
+        }
+
+        .product-card {
+          width: 100%;
+          max-width: 800px;
+          background: #fff;
+          border: 1px solid #ccc;
+          overflow: hidden;
+          padding: 20px;
+        }
+
+        .head-mod {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .icon-head {
+            width: 70px;
+
+        }
+
+        /* Верхняя секция: фото + информация */
+        .header-row {
+          display: flex;
+          align-items: flex-start; /* чтобы фото не растягивался по высоте */
+        }
+
+        .photo-wrapper {
+          flex: 0 0 160px; /* фикс. ширина фото */
+          height: 160px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: #f5f5f5;
+          border-right: 1px solid #ddd;
+          padding: 10px;
+        }
+
+        .photo-placeholder {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #777;
+          font-size: 14px;
+          border: 1px dashed #aaa;
+        }
+
+        .info-wrapper {
+          flex: 1;
+          padding: 16px;
+          font-size: 14px;
+          line-height: 1.5;
+        }
+
+        .info-wrapper h2 {
+          font-size: 16px;
+          font-weight: bold;
+          margin-bottom: 8px;
+        }
+
+        .info-wrapper p {
+          margin: 4px 0;
+        }
+
+        .info-wrapper strong {
+          width: 120px;
+          display: inline-block;
+          font-weight: normal;
+        }
+
+        /* Нижний блок скидки — полная ширина, отдельно */
+        .discount-banner {
+          background-color: #f0f8ff;
+          padding: 16px;
+          text-align: center;
+          font-weight: bold;
+          font-size: 15px;
+          color: #1a569d;
+          border-top: 1px solid #ddd;
+        }
+      </style>
+    </head>
+    <header>
+        <div style="background: #7FFF00">
+            <div style="padding: 20px;" class="head-mod">
+                <img class="icon-head" src=" /static/image/Icon.jpg">
+                <p><a style="font-size: 30px;" href="{% url 'login' %}">Выйди из комнаты</a></p>
+            </div>
+        </div>
+    </header>
+    <body>
+    <div>
+        <form method="GET">
+            <input type="text" name="search" placeholder="Поиск..." value="{{ search_tovar }}">
+            <select name="category">
+                <option value="">Все категории</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if filter_category == category.id|slugify %} selected {% endif %}>
+                    {{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <input type="number" name="min" placeholder="Цена от" value="{{ min_price }}">
+            <input type="number" name="max" placeholder="Цена до" value="{{ max_price }}">
+
+            <button type="submit">Применить</button>
+            <a href="?">Сбросить</a>
+        </form>
+    </div>
+    <div>
+        {% for tovar in tovars %}
+        <div class="product-card">
+            <div class="header-row">
+                <div class="photo-wrapper" style="background: #00FA9A">
+                    <img class="photo-placeholder" src=" /static/image/{{ tovar.photo }}">
+                </div>
+                <div class="info-wrapper">
+                    <h3 style="color: #00FA9A">{{ tovar.category.name }} | {{ tovar.name.name }}</h3>
+                    <p>Описание товара: {{ tovar.description }}</p>
+                    <p>Производитель: {{ tovar.proizvoditel.name }}</p>
+                    <p>Поставщик: {{ tovar.postavshik.name }}</p>
+                    {% if tovar.sale == 0 %}
+                    <p>Цена: {{ tovar.price }} руб.</p>
+                    {% else %}
+                    <p>Цена: <span style="text-decoration: line-through;
+                                    color: red;"> {{ tovar.price }} </span>  <span>{{ tovar.discount_price }} руб.</span></p>
+                    {% endif %}
+                    <p>Единица измерения: {{ tovar.edin_izm.name }}</p>
+                    <p>Количество на складе: {{ tovar.quantity }}</p>
+                </div>
+                {% if tovar.sale >= 15 %}
+                <div class="discount-banner" style="background: #2E8B57">
+                    <p style="color: white;">Действующая скидка: {{ tovar.sale }}</p>
+                </div>
+                {% else %}
+                <div class="discount-banner">
+                    <p>Действующая скидка: {{ tovar.sale }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+
+        {% endfor %}
+    </body>
+</html>
